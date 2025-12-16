@@ -8,7 +8,11 @@ from pathlib import Path
 
 def generate(invoice_path, pdf_path, image_path, product_id, product_name, amount_purchased, price_per_unit, total_price):
     filepaths = glob.glob(f"{invoice_path}/*.xlsx")
+    """
+    This function converts invoice excel files into PDF invoices.
+    """
 
+    os.mkdir(pdf_path)
     for filepath in filepaths:
 
         pdf = FPDF(orientation="P", unit="mm", format="A4")
@@ -64,5 +68,4 @@ def generate(invoice_path, pdf_path, image_path, product_id, product_name, amoun
         pdf.cell(w=25, h=8, txt=f"PythonHow")
         pdf.image(image_path, w=10)
 
-        os.mkdir(pdf_path)
         pdf.output(f"{pdf_path}/{filename}.pdf")
