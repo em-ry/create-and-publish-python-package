@@ -69,3 +69,9 @@ def generate(invoice_path, pdf_path, image_path, product_id, product_name, amoun
         pdf.image(image_path, w=10)
 
         pdf.output(f"{pdf_path}/{filename}.pdf")
+
+# package process(in terminal):
+# python setup.py sdist
+# pip install twine
+# twine upload --skip-existing dist/*
+# enter username & password
